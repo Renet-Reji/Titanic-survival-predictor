@@ -1,212 +1,271 @@
 # 🚢 Titanic Survival Predictor
 
-A Machine Learning project that predicts whether a passenger would survive the Titanic disaster based on features such as passenger class, age, gender, fare, and family size.
+A Machine Learning project that predicts whether a passenger would **Survive or Not Survive** the Titanic disaster based on passenger details such as class, gender, age, fare, and family size.
+
+This project demonstrates a complete Machine Learning workflow including training, saving, loading, and predicting using a trained model.
 
 ---
 
-## 📌 Project Overview
-
-The Titanic Survival Predictor uses a **Random Forest Classifier** to analyze passenger data and predict survival outcomes. This project demonstrates the complete Machine Learning pipeline including:
-
-* Data loading
-* Data cleaning
-* Feature engineering
-* Model training
-* Model evaluation
-* Prediction using user input
-
----
-
-## 🎯 Objectives
-
-* Predict passenger survival using Machine Learning
-* Learn data preprocessing and feature engineering
-* Implement and evaluate a classification model
-* Build a complete end-to-end ML project
-
----
-
-## 🧠 Machine Learning Algorithm Used
-
-**Random Forest Classifier**
-
-Why Random Forest?
-
-* High accuracy
-* Handles missing values well
-* Reduces overfitting
-* Suitable for classification problems
-
----
-
-## 📊 Features Used
-
-| Feature    | Description                                        |
-| ---------- | -------------------------------------------------- |
-| Pclass     | Passenger class (1 = First, 2 = Second, 3 = Third) |
-| Sex        | Gender (male/female)                               |
-| Age        | Passenger age                                      |
-| SibSp      | Number of siblings/spouses aboard                  |
-| Parch      | Number of parents/children aboard                  |
-| Fare       | Ticket fare                                        |
-| Embarked   | Port of embarkation (S, C, Q)                      |
-| FamilySize | Total family members aboard                        |
-
----
-
-## ⚙️ Project Structure
+# 📁 Project Structure
 
 ```
 Titanic-survival-predictor/
 │
-├── main.py               # Training and evaluation
-├── prediction.py        # User input prediction
-├── create_train_csv.py  # Creates train.csv file
-├── train.csv            # Dataset file
-├── titanic_model.pkl    # Saved trained model
-├── README.md
-├── requirements.txt
-└── .gitignore
+├── ⚙️ .gitignore          # Files ignored by Git
+├── 📝 README.md           # Project documentation
+├── 🐍 main.py             # Model training script
+├── 🐍 prediction.py      # Prediction script using trained model
+├── 📄 requirements.txt    # Required Python libraries
+└── 📄 titanic_model.pkl   # Saved trained ML model
 ```
 
 ---
 
-## 📥 Installation
+# 🧠 Project Overview
 
-### Step 1: Clone repository
+This project uses a **Random Forest Classifier**, a powerful Machine Learning algorithm, to predict passenger survival.
 
-```
-git clone https://github.com/Renet-Reji/Titanic-survival-predictor.git
-cd Titanic-survival-predictor
-```
+The model learns patterns such as:
 
-### Step 2: Create virtual environment
+* Women had higher survival rates
+* First-class passengers had higher survival rates
+* Higher fare increased survival probability
+* Smaller family size sometimes improved survival
 
-```
-python -m venv venv
-venv\Scripts\activate
-```
+---
 
-### Step 3: Install dependencies
+# ⚙️ Requirements
+
+Install dependencies using:
 
 ```
 pip install -r requirements.txt
 ```
 
+Contents of requirements.txt:
+
+```
+pandas
+numpy
+scikit-learn
+joblib
+seaborn
+```
+
 ---
 
-## ▶️ How to Run
+# ▶️ How to Train the Model
 
-### Train model
+Run the training script:
 
 ```
 python main.py
 ```
 
-Output example:
+This script will:
+
+* Load Titanic dataset
+* Clean and preprocess data
+* Perform feature engineering
+* Train Random Forest model
+* Evaluate model performance
+* Save trained model as:
 
 ```
-Accuracy : 0.83
-Precision: 0.81
-Recall   : 0.78
+titanic_model.pkl
 ```
 
 ---
 
-### Run prediction with user input
+# 📊 Expected Training Output
+
+Example:
+
+```
+Loading Titanic dataset...
+Cleaning data...
+Adding features...
+Training model...
+
+Model Performance
+------------------
+Accuracy : 0.83
+Precision: 0.81
+Recall   : 0.78
+
+Saving model...
+Done!
+```
+
+This confirms the model trained successfully.
+
+---
+
+# 🔮 How to Predict Survival (User Input)
+
+Run prediction script:
 
 ```
 python prediction.py
 ```
 
-Example:
+You will be asked to enter passenger details:
+
+Example input:
 
 ```
-Passenger Class: 1
-Sex: female
+Passenger Class (1,2,3): 1
+Sex (male/female): female
 Age: 29
+Siblings/Spouses: 0
+Parents/Children: 0
 Fare: 100
+Embarked (S/C/Q): C
+```
 
-Result: SURVIVED
+Output:
+
+```
+Prediction Result:
+Passenger is likely to SURVIVE
 ```
 
 ---
 
-## 📈 Model Performance
+# 📌 Features Used by Model
 
-Typical performance:
-
-* Accuracy: **80% – 87%**
-* Precision: **~81%**
-* Recall: **~78%**
-
----
-
-## 🧪 Test Cases
-
-Example predictions:
-
-| Case                 | Input            | Prediction   |
-| -------------------- | ---------------- | ------------ |
-| Female, First Class  | Age 29, Fare 100 | Survived     |
-| Male, Third Class    | Age 35, Fare 7   | Not Survived |
-| Female, Second Class | Age 24, Fare 30  | Survived     |
+| Feature    | Description                     |
+| ---------- | ------------------------------- |
+| Pclass     | Passenger class (1st, 2nd, 3rd) |
+| Sex        | Male or Female                  |
+| Age        | Passenger age                   |
+| SibSp      | Number of siblings/spouses      |
+| Parch      | Number of parents/children      |
+| Fare       | Ticket price                    |
+| Embarked   | Boarding port                   |
+| FamilySize | SibSp + Parch + 1               |
 
 ---
 
-## 🛠 Technologies Used
+# 💾 Model File
+
+```
+titanic_model.pkl
+```
+
+This file contains the trained Random Forest model.
+
+It is used by prediction.py to make predictions without retraining.
+
+Benefits:
+
+* Faster predictions
+* No need to retrain every time
+* Reusable model
+
+---
+
+# 🚀 How the System Works
+
+Workflow:
+
+```
+Dataset → Cleaning → Feature Engineering → Training → Save Model → Prediction
+```
+
+Prediction workflow:
+
+```
+User Input → Convert to DataFrame → Load Model → Predict → Display Result
+```
+
+---
+
+# 📈 Model Performance
+
+Typical metrics:
+
+* Accuracy: 80% – 87%
+* Precision: ~81%
+* Recall: ~78%
+
+This indicates good classification performance.
+
+---
+
+# 🧪 Example Test Cases
+
+| Passenger            | Expected Result |
+| -------------------- | --------------- |
+| Female, First Class  | Survived        |
+| Male, Third Class    | Not Survived    |
+| Female, Second Class | Survived        |
+
+---
+
+# 📦 .gitignore Explanation
+
+The `.gitignore` file prevents unnecessary files from being uploaded to GitHub.
+
+Example contents:
+
+```
+venv/
+__pycache__/
+*.pyc
+```
+
+This keeps repository clean.
+
+---
+
+# 🛠 Technologies Used
 
 * Python
 * Pandas
 * NumPy
 * Scikit-learn
-* Seaborn
 * Joblib
+* Seaborn
 
 ---
 
-## 📚 Machine Learning Concepts Covered
+# 🎓 Educational Purpose
 
-* Data preprocessing
-* Feature engineering
-* Classification
-* Random Forest algorithm
-* Model evaluation
-* Model saving and loading
+This project demonstrates:
 
----
+* Machine Learning pipeline
+* Classification problem solving
+* Model training and prediction
+* Real-world dataset usage
 
-## 🎓 Educational Purpose
+Suitable for:
 
-This project is ideal for:
-
-* Machine Learning beginners
-* College students
-* Data Science practice
-* Portfolio projects
+* Students
+* Beginners in Machine Learning
+* Academic submission
+* GitHub portfolio
 
 ---
 
-## 👨‍💻 Author
+# 👨‍💻 Author
 
-**Renet Reji**
-
-GitHub:
-https://github.com/Renet-Reji
+Renet Reji
+GitHub: https://github.com/Renet-Reji
 
 ---
 
-## ⭐ Future Improvements
+# ⭐ Future Improvements
+
+Possible enhancements:
 
 * Add GUI interface
-* Add web app using Flask
-* Improve accuracy using hyperparameter tuning
+* Build web app using Flask
 * Deploy model online
+* Improve accuracy using tuning
 
 ---
 
-## 📜 License
+# 📜 License
 
-This project is open-source and free to use for educational purposes.
-
----
+Free to use for educational purposes.
